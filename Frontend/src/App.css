@@ -1,0 +1,32 @@
+#root {
+  max-width: 1280px;
+  height: 100dvh;
+}
+
+/* Pull-to-refresh animations */
+@keyframes colorfulSpin {
+  0% { transform: rotate(0deg); }
+  25% { border-top-color: #ef4444; border-right-color: transparent; }
+  50% { border-right-color: #3b82f6; border-bottom-color: transparent; }
+  75% { border-bottom-color: #10b981; border-left-color: transparent; }
+  100% { transform: rotate(360deg); border-left-color: #eab308; }
+}
+
+.colorful-spinner {
+  animation: colorfulSpin 1s linear infinite;
+}
+
+/* Smooth pull transition */
+.pull-container {
+  transition: transform 0.2s ease-out;
+}
+
+/* Prevent selection during pull */
+.no-select {
+  -webkit-user-select: none;
+  -moz-user-select: none;
+  -ms-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+  -webkit-tap-highlight-color: transparent;
+}

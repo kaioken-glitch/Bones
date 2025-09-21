@@ -1,0 +1,31 @@
+services:
+  backend:
+    build: ./backend
+    container_name: scaffold-backend
+    ports:
+      - "3001:3001"
+    environment:
+      NODE_ENV: production
+      PORT: 3001
+      DATABASE_PATH: /data/scaffold.db
+      ENABLE_RESET_ENDPOINT: true
+      ADMIN_RESEED_KEY: secure-admin-key-here
+      FRONTEND_URL: https://scaffoldfrontend-docker.onrender.com
+      ALLOWED_ORIGINS: https://scaffoldfrontend-docker.onrender.com
+    volumes:
+      - scaffold-db:/data
+    # No depends_on needed for backend
+
+  frontend:
+    build: ./frontend
+    container_name: scaffold-frontend
+    ports:
+      - "80:80"
+    environment:
+      VITE_API_URL: http://backend:3001/api
+    depends_on:
+      - backend
+
+volumes:
+  scaffold-db:
+    driver: local
